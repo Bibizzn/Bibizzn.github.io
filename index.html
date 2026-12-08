@@ -3,41 +3,65 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bibizzn</title>
-<meta name="description" content="Todos os links da Bibizzn: lives, vídeos, comunidade e loja.">
-<meta name="theme-color" content="#100e1c">
+<title>Bibizzn | links</title>
+<meta name="description" content="Links da Bibizzn: streamer e criadora de conteúdo. Lives, vídeos, comunidade e loja.">
+<meta name="theme-color" content="#100e1c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f3fb" media="(prefers-color-scheme: light)">
 <meta property="og:title" content="Bibizzn">
 <meta property="og:description" content="Streamer e criadora de conteúdo. Lives, vídeos e comunidade.">
 <meta property="og:image" content="https://bibizzn.com.br/capa.jpg">
 <link rel="icon" href="avatar.gif">
+<script>
+/* aplica o tema salvo antes de desenhar a página, pra não piscar */
+try { const t = localStorage.getItem("tema"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <style>
-/* VOICE  sóbrio e organizado, como um bom Linktree, com a personalidade da Bibi nos detalhes
+/* VOICE  sóbrio e organizado, com a personalidade da Bibi nos detalhes
    IDEA   o cabelo dividido da personagem: azul de um lado, rosa do outro, e os chifres pretos
-   PICTURE capa com a arte dela no topo, avatar com anel metade azul, metade rosa, e chifrinhos
-   COLOUR fundo tinta azul-noite, superfícies um tom acima, azul elétrico e rosa algodão como acentos
+   PICTURE capa com a arte dela, avatar com anel metade azul, metade rosa, e chifrinhos
+   COLOUR noite: tinta azul-escura; dia: lavanda bem clara; azul e rosa como acentos nos dois
    TYPE   Unbounded (nome e títulos) + DM Sans (texto)
-   LAYOUT uma coluna de 520px: capa, avatar, nome, bio, redes, card de destaque, grupos de links */
-:root{color-scheme:dark;--bg:#100e1c;--bg2:#15122a;--card:#1b1832;--cardh:#221e3e;--line:#2d2850;--ink:#f4effb;--soft:#aaa1c4;--blue:#3d7bff;--pink:#f4a6cf;--lilac:#b98be6;--split:linear-gradient(90deg,var(--blue),var(--lilac) 50%,var(--pink))}
+   LAYOUT uma coluna de 520px: capa, avatar, nome, bio, redes, destaque, grupos de links */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f3fb,#100e1c);--bg2:light-dark(#efe9f7,#15122a);
+--card:light-dark(#ffffff,#1b1832);--cardh:light-dark(#fbf8ff,#221e3e);
+--line:light-dark(#e2d9ef,#2d2850);--ink:light-dark(#1b1531,#f4effb);--soft:light-dark(#5a5175,#b3aacb);
+--blue:light-dark(#2456d3,#5b8dff);--pink:light-dark(#b8336f,#f4a6cf);--lilac:light-dark(#7a4fb8,#b98be6);
+--ringb:#3d7bff;--ringp:#f4a6cf;--split:linear-gradient(90deg,var(--blue),var(--lilac) 50%,var(--pink))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg)}
 body{color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip;min-height:100svh}
 a{color:inherit}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:12px;top:-60px;z-index:10;padding:10px 16px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
 .cover{position:relative;height:clamp(190px,42vw,260px);max-width:760px;margin:0 auto;overflow:hidden}
 .cover img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
-.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,14,28,.15) 0,rgba(16,14,28,.35) 55%,var(--bg) 100%)}
-.share{position:absolute;z-index:2;top:max(14px,env(safe-area-inset-top));right:14px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(16,14,28,.55);backdrop-filter:blur(8px);color:var(--ink);display:grid;place-items:center;cursor:pointer}
-.share:hover{background:rgba(16,14,28,.8)}
-main{position:relative;max-width:520px;margin:-74px auto 0;padding:0 max(18px,env(safe-area-inset-left)) 0;display:flex;flex-direction:column;align-items:center}
-.ava{position:relative;width:124px;height:124px;padding:4px;border-radius:50%;background:linear-gradient(90deg,var(--blue) 50%,var(--pink) 50%)}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 10%,transparent) 0,color-mix(in srgb,var(--bg) 35%,transparent) 55%,var(--bg) 100%)}
+.tools{position:absolute;z-index:2;top:max(14px,env(safe-area-inset-top));right:14px;display:flex;gap:8px}
+.btn{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(16,14,28,.58);backdrop-filter:blur(8px);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.btn:hover{background:rgba(16,14,28,.82)}
+.btn svg{width:20px;height:20px}
+.sun{display:none}
+:root[data-theme=dark] .sun{display:block}:root[data-theme=dark] .moon{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sun{display:block}:root:not([data-theme=light]) .moon{display:none}}
+main{position:relative;max-width:520px;margin:-74px auto 0;padding:0 max(18px,env(safe-area-inset-left));display:flex;flex-direction:column;align-items:center}
+.ava{position:relative;width:124px;height:124px;padding:4px;border-radius:50%;background:linear-gradient(90deg,var(--ringb) 50%,var(--ringp) 50%)}
 .ava img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:4px solid var(--bg);background:var(--bg)}
 .horn{position:absolute;top:-16px;width:22px;height:34px}
 .horn.l{left:22px;transform:rotate(-18deg)}.horn.r{right:22px;transform:rotate(18deg) scaleX(-1)}
-h1{font:600 clamp(28px,7vw,36px)/1.05 Unbounded,system-ui,sans-serif;letter-spacing:-.02em;margin:16px 0 6px;text-align:center}
-.bio{margin:0;color:var(--soft);text-align:center;max-width:34ch;text-wrap:balance}
-.live{display:none;margin-top:12px;align-items:center;gap:8px;padding:6px 12px;border-radius:99px;background:rgba(244,166,207,.12);color:var(--pink);font-weight:700;font-size:14px;text-decoration:none;border:1px solid rgba(244,166,207,.35)}
+h1{font:600 clamp(28px,7vw,36px)/1.05 Unbounded,system-ui,sans-serif;letter-spacing:-.02em;margin:16px 0 8px;text-align:center}
+.bio{margin:0;color:var(--soft);text-align:center;display:grid;gap:2px}
+.bio .tags{color:var(--ink);font-weight:500;text-wrap:balance}
+.bio .t{white-space:nowrap}
+.bio .dot{color:var(--pink)}
+.bio a{color:var(--blue);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;overflow-wrap:anywhere}
+.bio .heart{color:var(--pink)}
+.live{display:none;margin-top:12px;align-items:center;gap:8px;padding:6px 12px;border-radius:99px;background:color-mix(in srgb,var(--pink) 14%,transparent);color:var(--pink);font-weight:700;font-size:14px;text-decoration:none;border:1px solid color-mix(in srgb,var(--pink) 40%,transparent)}
 .live.on{display:inline-flex}
 .live i{width:8px;height:8px;border-radius:50%;background:var(--pink);animation:pulse 1.4s infinite}
 .soc{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:18px 0 0;padding:0;list-style:none}
@@ -48,65 +72,85 @@ h1{font:600 clamp(28px,7vw,36px)/1.05 Unbounded,system-ui,sans-serif;letter-spac
 .feat:hover{transform:translateY(-2px);border-color:var(--lilac)}
 .feat img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:50% 25%}
 .feat .fx{display:flex;align-items:center;gap:12px;padding:14px 16px}
-.feat .fx div{flex:1}
+.feat .fx>span:nth-child(2){flex:1}
 .feat strong{display:block;font:500 17px/1.25 Unbounded,sans-serif;letter-spacing:-.01em}
 .feat small{display:block;color:var(--soft);font-size:14px;margin-top:2px}
-.tag{position:absolute;top:12px;left:12px;padding:4px 10px;border-radius:99px;background:rgba(16,14,28,.7);backdrop-filter:blur(6px);font-size:13px;font-weight:700;color:var(--ink)}
+.tag{position:absolute;top:12px;left:12px;padding:4px 10px;border-radius:99px;background:rgba(16,14,28,.72);backdrop-filter:blur(6px);font-size:13px;font-weight:700;color:#fff}
 .grp{width:100%;margin-top:26px}
-.grp h2{display:flex;align-items:center;gap:10px;margin:0 0 10px;font:500 13px/1 "DM Sans",sans-serif;color:var(--soft)}
+.grp h2{display:flex;align-items:center;gap:10px;margin:0 0 10px;font:500 14px/1 "DM Sans",sans-serif;color:var(--soft)}
 .grp h2::after{content:"";flex:1;height:1px;background:var(--line)}
 .grp ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.link{position:relative;display:grid;grid-template-columns:40px 1fr 24px;align-items:center;gap:12px;min-height:60px;padding:10px 14px 10px 10px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-decoration:none;transition:background .15s,border-color .15s}
-.link:hover{background:var(--cardh);border-color:transparent;background-image:linear-gradient(var(--cardh),var(--cardh)),var(--split);background-origin:border-box;background-clip:padding-box,border-box}
-.ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--bg2);color:var(--ink)}
+.link{display:grid;grid-template-columns:40px 1fr 24px;align-items:center;gap:12px;min-height:60px;padding:10px 14px 10px 10px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-decoration:none;transition:background .15s,border-color .15s}
+.link:hover{border-color:transparent;background-image:linear-gradient(var(--cardh),var(--cardh)),var(--split);background-origin:border-box;background-clip:padding-box,border-box}
+.ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--bg2);color:var(--ink);flex:none}
 .ic svg{width:21px;height:21px}
-.ic img{width:40px;height:40px;border-radius:12px;object-fit:cover}
 .tx strong{display:block;font-weight:700;font-size:16px;line-height:1.25}
 .tx small{display:block;color:var(--soft);font-size:14px;line-height:1.3}
 .arr{color:var(--soft);transition:transform .15s,color .15s}
 .link:hover .arr,.feat:hover .arr{transform:translateX(3px);color:var(--pink)}
-.star{color:var(--pink);margin-right:2px}
-.share:focus-visible,.link:focus-visible,.feat:focus-visible,.soc a:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+.star{color:var(--pink)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 footer{text-align:center;padding:36px 16px max(28px,env(safe-area-inset-bottom));color:var(--soft);font-size:14px}
-footer b{background:var(--split);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700}
+footer b{color:var(--ink);font-weight:700}
 .toast{position:fixed;left:50%;bottom:24px;translate:-50% 20px;opacity:0;padding:10px 18px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:700;transition:.25s;pointer-events:none}
 .toast.show{opacity:1;translate:-50% 0}
 @keyframes pulse{50%{opacity:.3}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(forced-colors:active){.link,.feat{border:1px solid CanvasText}}
 </style>
 </head>
 <body>
-<div class="cover"><img id="capa" src="capa.jpg" alt="">
-  <button class="share" id="share" aria-label="Compartilhar esta página"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>
-</div>
+<a class="skip" href="#links">Pular para os links</a>
+<header class="cover">
+  <img src="capa.jpg" alt="">
+  <div class="tools">
+    <button class="btn" id="tema" type="button" aria-pressed="false">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <span class="sr" id="temaTxt">Usar tema escuro</span>
+    </button>
+    <button class="btn" id="share" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+      <span class="sr">Compartilhar esta página</span>
+    </button>
+  </div>
+</header>
 <main>
   <div class="ava">
     <svg class="horn l" viewBox="0 0 22 34" aria-hidden="true"><path d="M4 34C1 22 4 8 16 0c-3 10-2 22 4 34z" fill="#0b0a12"/><path d="M12 8c-2 4-3 8-3 12" stroke="#5b5f8f" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
     <svg class="horn r" viewBox="0 0 22 34" aria-hidden="true"><path d="M4 34C1 22 4 8 16 0c-3 10-2 22 4 34z" fill="#0b0a12"/><path d="M12 8c-2 4-3 8-3 12" stroke="#5b5f8f" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
-    <img src="avatar.gif" alt="Avatar da Bibizzn">
+    <img src="avatar.gif" alt="Avatar da Bibizzn: personagem de anime com cabelo metade azul, metade rosa, olhos azuis e língua de fora, piscando">
   </div>
   <h1 id="nome">Bibizzn</h1>
-  <p class="bio" id="bio"></p>
-  <a class="live" id="live" href="#" target="_blank" rel="noopener"><i></i>ao vivo agora na Twitch</a>
-  <ul class="soc" id="soc"></ul>
-  <a class="feat" id="feat" target="_blank" rel="noopener"></a>
-  <div id="grupos" style="width:100%"></div>
+  <div class="bio" id="bio"></div>
+  <a class="live" id="live" href="#" target="_blank" rel="noopener"><i aria-hidden="true"></i>Ao vivo agora na Twitch<span class="sr"> (abre em nova aba)</span></a>
+  <nav aria-label="Redes sociais"><ul class="soc" id="soc"></ul></nav>
+  <nav id="links" aria-label="Links" style="width:100%" tabindex="-1">
+    <a class="feat" id="feat" target="_blank" rel="noopener"></a>
+    <span class="sr" id="featDesc" aria-hidden="true"></span>
+    <div id="grupos"></div>
+  </nav>
 </main>
 <footer id="rodape"></footer>
-<div class="toast" id="toast" role="status"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* ==========================================================
    EDITE AQUI: é só trocar os textos e links abaixo
+   Link com url "#" fica escondido até você colocar o endereço.
    ========================================================== */
 const CONFIG = {
   nome: "Bibizzn",
-  bio: "Streamer e criadora de conteúdo ♡ obrigada por estar aqui",
+  tags: ["Streamer", "Criadora de conteúdo", "Short & Long form"],
+  email: "bibizzn.jubiz@gmail.com",
+  frase: "obrigada por estar aqui",
   aoVivo: false,                          // true = mostra o selo "ao vivo agora"
   linkLive: "https://www.twitch.tv/bibizzn",
 
-  // Card grande com imagem, logo abaixo das redes
-  destaque: { titulo: "Lives na Twitch", sub: "Vem assistir e bater papo no chat", url: "https://www.twitch.tv/bibizzn", imagem: "live.jpg", etiqueta: "1 ano de live ✦" },
+  // Card grande com imagem
+  destaque: { titulo: "Lives na Twitch", sub: "Vem assistir e bater papo no chat", url: "https://www.twitch.tv/bibizzn", icone: "twitch",
+              imagem: "live.jpg", descricaoImagem: "Arte da Bibizzn de vestido branco, sentada numa varanda com girassóis, segurando um sino de vento",
+              etiqueta: "1 ano de live" },
 
   // Grupos de botões (ícones: tiktok, twitch, youtube, instagram, loja, discord, presente, x, email)
   grupos: [
@@ -115,12 +159,12 @@ const CONFIG = {
       { titulo: "TikTok",  sub: "@bibizzn · 2K seguidores",  url: "https://www.tiktok.com/@bibizzn", icone: "tiktok" }
     ]},
     { titulo: "Comunidade", links: [
-      { titulo: "Servidor do Discord", sub: "Entrada gratuita", url: "#", icone: "discord" },
-      { titulo: "Instagram", sub: "", url: "#", icone: "instagram" }
+      { titulo: "Servidor do Discord", sub: "Entrada gratuita", url: "https://discord.gg/bibizzn", icone: "discord" },
+      { titulo: "Instagram", sub: "@bibiz.zn", url: "https://www.instagram.com/bibiz.zn", icone: "instagram" }
     ]},
     { titulo: "Apoie a Bibi", links: [
-      { titulo: "Stream Store", sub: "Lojinha oficial", url: "#", icone: "loja" },
-      { titulo: "Wishlist no Throne", sub: "Mimos para a live", url: "#", icone: "presente" }
+      { titulo: "Stream Store", sub: "Lojinha oficial", url: "https://streamelements.com/bibizzn/store", icone: "loja" },
+      { titulo: "Wishlist no Throne", sub: "Mimos para a live", url: "https://throne.com/bibizzn", icone: "presente" }
     ]}
   ],
 
@@ -129,7 +173,8 @@ const CONFIG = {
     { icone: "twitch",    url: "https://www.twitch.tv/bibizzn" },
     { icone: "youtube",   url: "https://www.youtube.com/@Bibizznn" },
     { icone: "tiktok",    url: "https://www.tiktok.com/@bibizzn" },
-    { icone: "instagram", url: "#" },
+    { icone: "instagram", url: "https://www.instagram.com/bibiz.zn" },
+    { icone: "discord",   url: "https://discord.gg/bibizzn" },
     { icone: "x",         url: "#" }
   ],
 
@@ -138,7 +183,7 @@ const CONFIG = {
 /* ============ fim da parte editável ============ */
 
 {
-const S = 'fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"';
+const S = 'fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"';
 const ICONS = {
   tiktok:   `<svg viewBox="0 0 24 24" ${S}><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.8 2.2 4.6 5 5"/></svg>`,
   twitch:   `<svg viewBox="0 0 24 24" ${S}><path d="M5 3h15v10l-4 4h-4l-3 3v-3H5z"/><path d="M11 8v4M15 8v4"/></svg>`,
@@ -150,37 +195,67 @@ const ICONS = {
   x:        `<svg viewBox="0 0 24 24" ${S}><path d="M4 4l16 16M20 4L4 20"/></svg>`,
   email:    `<svg viewBox="0 0 24 24" ${S}><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>`
 };
-const NOMES = {tiktok:"TikTok",twitch:"Twitch",youtube:"YouTube",instagram:"Instagram",loja:"Loja",discord:"Discord",presente:"Wishlist",x:"X",email:"E-mail"};
+const NOMES = {tiktok:"TikTok",twitch:"Twitch",youtube:"YouTube",instagram:"Instagram",loja:"Loja",discord:"Discord",presente:"Wishlist",x:"X (Twitter)",email:"E-mail"};
 const ARR = `<svg class="arr" width="20" height="20" viewBox="0 0 24 24" ${S}><path d="M9 6l6 6-6 6"/></svg>`;
+const NOVA = `<span class="sr"> (abre em nova aba)</span>`;
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ok = u => u && u !== "#";
 const $ = id => document.getElementById(id);
 
+/* bio */
 $("nome").textContent = CONFIG.nome;
-$("bio").textContent = CONFIG.bio;
+$("bio").innerHTML =
+  `<p class="tags" style="margin:0">${CONFIG.tags.map((t, i, a) => `<span class="t">${esc(t)}${i < a.length - 1 ? '&nbsp;<span class="dot" aria-hidden="true">°</span><span class="sr">,</span>' : ""}</span>`).join(" ")}</p>` +
+  (CONFIG.email ? `<p style="margin:0"><span aria-hidden="true">✉️: </span><span class="sr">E-mail: </span><a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a></p>` : "") +
+  `<p style="margin:0"><span class="heart" aria-hidden="true">♡ </span>${esc(CONFIG.frase)}<span class="heart" aria-hidden="true"> ♡</span></p>`;
 $("rodape").innerHTML = `<b>${esc(CONFIG.rodape)}</b>`;
 if (CONFIG.aoVivo) { $("live").classList.add("on"); $("live").href = CONFIG.linkLive; }
 
-$("soc").innerHTML = CONFIG.sociais.map(s =>
-  `<li><a href="${esc(s.url)}" target="_blank" rel="noopener" aria-label="${NOMES[s.icone] || s.icone}">${ICONS[s.icone] || ICONS.presente}</a></li>`).join("");
+/* redes */
+$("soc").innerHTML = CONFIG.sociais.filter(s => ok(s.url)).map(s =>
+  `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${ICONS[s.icone] || ICONS.presente}<span class="sr">${NOMES[s.icone] || esc(s.icone)}${NOVA}</span></a></li>`).join("");
 
+/* destaque */
 const d = CONFIG.destaque;
-if (d) {
+if (d && ok(d.url)) {
   $("feat").href = d.url;
-  $("feat").innerHTML = `<img src="${esc(d.imagem)}" alt="">${d.etiqueta ? `<span class="tag">${esc(d.etiqueta)}</span>` : ""}
-    <span class="fx"><span class="ic">${ICONS.twitch}</span><div><strong>${esc(d.titulo)}</strong>${d.sub ? `<small>${esc(d.sub)}</small>` : ""}</div>${ARR}</span>`;
+  $("feat").setAttribute("aria-label", `${d.titulo}${d.sub ? ", " + d.sub : ""} (abre em nova aba)`);
+  if (d.descricaoImagem) { $("featDesc").textContent = "Imagem: " + d.descricaoImagem + (d.etiqueta ? ". " + d.etiqueta : ""); $("feat").setAttribute("aria-describedby", "featDesc"); }
+  $("feat").innerHTML = `<img src="${esc(d.imagem)}" alt="">${d.etiqueta ? `<span class="tag"><span aria-hidden="true">✦ </span>${esc(d.etiqueta)}</span>` : ""}
+    <span class="fx"><span class="ic">${ICONS[d.icone] || ICONS.twitch}</span><span><strong>${esc(d.titulo)}</strong>${d.sub ? `<small>${esc(d.sub)}</small>` : ""}${NOVA}</span>${ARR}</span>`;
 } else $("feat").remove();
 
-$("grupos").innerHTML = CONFIG.grupos.map(g => `<section class="grp"><h2><span class="star">✦</span>${esc(g.titulo)}</h2><ul>${
-  g.links.map(l => `<li><a class="link" href="${esc(l.url)}" target="_blank" rel="noopener">
-    <span class="ic">${l.imagem ? `<img src="${esc(l.imagem)}" alt="">` : (ICONS[l.icone] || ICONS.presente)}</span>
-    <span class="tx"><strong>${esc(l.titulo)}</strong>${l.sub ? `<small>${esc(l.sub)}</small>` : ""}</span>${ARR}</a></li>`).join("")
-}</ul></section>`).join("");
+/* grupos */
+$("grupos").innerHTML = CONFIG.grupos.map(g => {
+  const ls = g.links.filter(l => ok(l.url));
+  if (!ls.length) return "";
+  return `<section class="grp" aria-labelledby="g-${esc(g.titulo).replace(/\W+/g, "")}"><h2 id="g-${esc(g.titulo).replace(/\W+/g, "")}"><span class="star" aria-hidden="true">✦</span>${esc(g.titulo)}</h2><ul>${
+    ls.map(l => `<li><a class="link" href="${esc(l.url)}" target="_blank" rel="noopener">
+      <span class="ic">${ICONS[l.icone] || ICONS.presente}</span>
+      <span class="tx"><strong>${esc(l.titulo)}</strong>${l.sub ? `<small><span class="sr">, </span>${esc(l.sub)}</small>` : ""}${NOVA}</span>${ARR}</a></li>`).join("")
+  }</ul></section>`;
+}).join("");
 
+/* tema claro / escuro */
+const root = document.documentElement;
+const escuro = () => root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+const syncTema = () => { const e = escuro(); $("tema").setAttribute("aria-pressed", String(e)); $("temaTxt").textContent = "Tema escuro"; };
+$("tema").addEventListener("click", () => {
+  const novo = escuro() ? "light" : "dark";
+  root.dataset.theme = novo;
+  try { localStorage.setItem("tema", novo); } catch (e) {}
+  syncTema();
+  toast(novo === "dark" ? "Tema escuro ativado" : "Tema claro ativado");
+});
+matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", syncTema);
+syncTema();
+
+/* compartilhar */
 let tt;
-const toast = m => { const t = $("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 1800); };
+function toast(m) { const t = $("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 1800); }
 $("share").addEventListener("click", async () => {
   try { if (navigator.share) { await navigator.share({title: CONFIG.nome, url: location.href}); return; } } catch (e) { if (e.name === "AbortError") return; }
-  try { await navigator.clipboard.writeText(location.href); toast("link copiado ♡"); } catch { toast("não deu pra copiar :("); }
+  try { await navigator.clipboard.writeText(location.href); toast("Link copiado"); } catch { toast("Não deu pra copiar o link"); }
 });
 }
 </script>
