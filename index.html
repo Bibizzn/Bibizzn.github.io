@@ -61,7 +61,7 @@ h1{font:600 clamp(28px,7vw,36px)/1.05 Unbounded,system-ui,sans-serif;letter-spac
 .bio .tags{color:var(--ink);font-weight:500;text-wrap:balance}
 .bio .t{white-space:nowrap}
 .bio .dot{color:var(--pink)}
-.bio a{color:var(--blue);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;overflow-wrap:anywhere}
+.bio .mail{overflow-wrap:anywhere;user-select:all}
 .bio .heart{color:var(--pink)}
 .live{display:none;margin-top:12px;align-items:center;gap:8px;padding:6px 12px;border-radius:99px;background:color-mix(in srgb,var(--pink) 14%,transparent);color:var(--pink);font-weight:700;font-size:14px;text-decoration:none;border:1px solid color-mix(in srgb,var(--pink) 40%,transparent)}
 .live.on{display:inline-flex}
@@ -249,7 +249,7 @@ const $ = id => document.getElementById(id);
 $("nome").textContent = CONFIG.nome;
 $("bio").innerHTML =
   `<p class="tags" style="margin:0">${CONFIG.tags.map((t, i, a) => `<span class="t">${esc(t)}${i < a.length - 1 ? '&nbsp;<span class="dot" aria-hidden="true">°</span><span class="sr">,</span>' : ""}</span>`).join(" ")}</p>` +
-  (CONFIG.email ? `<p style="margin:0"><span aria-hidden="true">✉️: </span><span class="sr">E-mail: </span><a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a></p>` : "") +
+  (CONFIG.email ? `<p style="margin:0"><span aria-hidden="true">✉️: </span><span class="sr">E-mail: </span><span class="mail">${esc(CONFIG.email)}</span></p>` : "") +
   `<p style="margin:0"><span class="heart" aria-hidden="true">♡ </span>${esc(CONFIG.frase)}<span class="heart" aria-hidden="true"> ♡</span></p>`;
 $("rodape").innerHTML = `<b>${esc(CONFIG.rodape)}</b>`;
 if (CONFIG.aoVivo) { $("live").classList.add("on"); $("live").href = CONFIG.linkLive; }
