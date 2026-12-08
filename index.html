@@ -2,221 +2,186 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bibizzn</title>
-<meta name="description" content="Todos os links da Bibizzn: lives, vídeos, loja e Discord.">
+<meta name="description" content="Todos os links da Bibizzn: lives, vídeos, comunidade e loja.">
+<meta name="theme-color" content="#100e1c">
 <meta property="og:title" content="Bibizzn">
-<meta property="og:description" content="♡ Obrigada por estar aqui ♡">
-<meta property="og:image" content="avatar.gif">
+<meta property="og:description" content="Streamer e criadora de conteúdo. Lives, vídeos e comunidade.">
+<meta property="og:image" content="https://bibizzn.com.br/capa.jpg">
 <link rel="icon" href="avatar.gif">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <style>
-/* VOICE  occasion: fofo, aconchegante, quarto de streamer em tons pastel
-   IDEA   um cartão de "sala de espera" de live: nuvens rosa, gatinho dormindo no fim da página
-   PICTURE cena desenhada em SVG: céu rosa-lilás, nuvens, estrelinhas e um gato dormindo com zzz
-   COLOUR rosa algodão-doce, lilás de apoio, pink forte de destaque, ameixa para texto; à noite, quarto escuro roxo
-   TYPE   Fredoka (nome e títulos) + Nunito (texto)
-   LAYOUT uma coluna de até 560px centrada; avatar, nome, frase, botões, ícones, gatinho no rodapé */
-:root{color-scheme:light dark;
---sky1:light-dark(#ffd3e2,#2b1934);--sky2:light-dark(#e6d2f5,#1b1226);
---cloud:light-dark(#fff3f8,#3d2848);--cloud2:light-dark(#ffe4ef,#33213d);
---ink:light-dark(#4a2341,#fbe7f1);--soft:light-dark(#8a5a7d,#c9a9c4);
---card:light-dark(#ffffff,#3a2446);--cardh:light-dark(#fff0f6,#4a2e58);
---pink:#ff5c9a;--lilac:#a98ee0;--star:light-dark(#ffffff,#ffd6e8);
---cat:light-dark(#ffffff,#f3e9f0);--catd:light-dark(#3b2f3a,#2a2029);--line:light-dark(#f2c4d7,#5a3b66)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE  sóbrio e organizado, como um bom Linktree, com a personalidade da Bibi nos detalhes
+   IDEA   o cabelo dividido da personagem: azul de um lado, rosa do outro, e os chifres pretos
+   PICTURE capa com a arte dela no topo, avatar com anel metade azul, metade rosa, e chifrinhos
+   COLOUR fundo tinta azul-noite, superfícies um tom acima, azul elétrico e rosa algodão como acentos
+   TYPE   Unbounded (nome e títulos) + DM Sans (texto)
+   LAYOUT uma coluna de 520px: capa, avatar, nome, bio, redes, card de destaque, grupos de links */
+:root{color-scheme:dark;--bg:#100e1c;--bg2:#15122a;--card:#1b1832;--cardh:#221e3e;--line:#2d2850;--ink:#f4effb;--soft:#aaa1c4;--blue:#3d7bff;--pink:#f4a6cf;--lilac:#b98be6;--split:linear-gradient(90deg,var(--blue),var(--lilac) 50%,var(--pink))}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-html{background:var(--sky2)}
-body{min-height:100svh;color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;background:linear-gradient(180deg,var(--sky1),var(--sky2));background-attachment:fixed;overflow-x:clip}
-.sky{position:fixed;inset:0;z-index:0;pointer-events:none}
-.sky svg{width:100%;height:100%}
-main{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-left)) 0;display:flex;flex-direction:column;align-items:center}
-.top{width:100%;display:flex;justify-content:flex-end}
-.round{width:44px;height:44px;border-radius:50%;border:0;background:color-mix(in srgb,var(--card) 70%,transparent);color:var(--ink);display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px)}
-.round:hover{background:var(--card)}
-.round:focus-visible,.link:focus-visible,.copy:focus-visible,.soc a:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
-.ava{position:relative;width:128px;height:128px;margin-top:-8px}
-.ava img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:4px solid var(--card);box-shadow:0 0 0 4px var(--pink)}
-.ava .ear{position:absolute;top:-6px;width:34px;height:34px;background:var(--pink);clip-path:polygon(50% 0,100% 100%,0 100%);z-index:-1}
-.ava .ear.l{left:10px;transform:rotate(-24deg)}.ava .ear.r{right:10px;transform:rotate(24deg)}
-.live{display:none;margin-top:10px;align-items:center;gap:8px;padding:4px 12px;border-radius:99px;background:var(--pink);color:#fff;font:700 14px Nunito,sans-serif;text-decoration:none}
+html,body{margin:0;background:var(--bg)}
+body{color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip;min-height:100svh}
+a{color:inherit}
+.cover{position:relative;height:clamp(190px,42vw,260px);max-width:760px;margin:0 auto;overflow:hidden}
+.cover img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,14,28,.15) 0,rgba(16,14,28,.35) 55%,var(--bg) 100%)}
+.share{position:absolute;z-index:2;top:max(14px,env(safe-area-inset-top));right:14px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(16,14,28,.55);backdrop-filter:blur(8px);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.share:hover{background:rgba(16,14,28,.8)}
+main{position:relative;max-width:520px;margin:-74px auto 0;padding:0 max(18px,env(safe-area-inset-left)) 0;display:flex;flex-direction:column;align-items:center}
+.ava{position:relative;width:124px;height:124px;padding:4px;border-radius:50%;background:linear-gradient(90deg,var(--blue) 50%,var(--pink) 50%)}
+.ava img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:4px solid var(--bg);background:var(--bg)}
+.horn{position:absolute;top:-16px;width:22px;height:34px}
+.horn.l{left:22px;transform:rotate(-18deg)}.horn.r{right:22px;transform:rotate(18deg) scaleX(-1)}
+h1{font:600 clamp(28px,7vw,36px)/1.05 Unbounded,system-ui,sans-serif;letter-spacing:-.02em;margin:16px 0 6px;text-align:center}
+.bio{margin:0;color:var(--soft);text-align:center;max-width:34ch;text-wrap:balance}
+.live{display:none;margin-top:12px;align-items:center;gap:8px;padding:6px 12px;border-radius:99px;background:rgba(244,166,207,.12);color:var(--pink);font-weight:700;font-size:14px;text-decoration:none;border:1px solid rgba(244,166,207,.35)}
 .live.on{display:inline-flex}
-.live i{width:8px;height:8px;border-radius:50%;background:#fff;animation:pulse 1.4s infinite}
-h1{font:700 clamp(36px,9vw,48px)/1.05 Fredoka,system-ui,sans-serif;letter-spacing:-.01em;margin:14px 0 2px}
-.bio{margin:0;color:var(--soft);font-weight:700;text-align:center}
-.bio b{color:var(--pink)}
-.links{list-style:none;padding:0;margin:26px 0 0;width:100%;display:grid;gap:14px}
-.row{position:relative}
-.link{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;min-height:68px;padding:8px;border-radius:22px;background:var(--card);color:var(--ink);text-decoration:none;border:2px solid var(--line);box-shadow:0 4px 0 var(--line);transition:transform .15s,box-shadow .15s,background .15s}
-.link:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--line);background:var(--cardh)}
-.link:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
-.ic{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;color:#fff}
-.ic svg{width:26px;height:26px}
-.ic img{width:48px;height:48px;border-radius:16px;object-fit:cover}
-.tx{text-align:center;padding:0 4px}
-.tx strong{display:block;font:600 18px/1.2 Fredoka,sans-serif}
-.tx small{display:block;color:var(--soft);font-size:14px;font-weight:700}
-.copy{position:absolute;right:8px;top:50%;translate:0 -50%;width:44px;height:44px;border:0;border-radius:14px;background:transparent;color:var(--soft);cursor:pointer;display:grid;place-items:center}
-.copy:hover{background:var(--cardh);color:var(--pink)}
-.soc{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:26px 0 0;padding:0;list-style:none}
-.soc a{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:var(--ink);background:color-mix(in srgb,var(--card) 70%,transparent);transition:transform .15s}
-.soc a:hover{transform:translateY(-3px);color:var(--pink)}
-.soc svg{width:24px;height:24px}
-.nap{width:min(320px,80%);margin-top:30px}
-.nap svg{width:100%;height:auto;display:block}
-.zz{font:600 18px Fredoka,sans-serif;fill:var(--soft)}
-.zz text{animation:float 3s infinite;opacity:0}
-.zz text:nth-child(2){animation-delay:1s}.zz text:nth-child(3){animation-delay:2s}
-.belly{transform-origin:50% 100%;transform-box:fill-box;animation:breathe 3s ease-in-out infinite}
-footer{position:relative;z-index:1;text-align:center;padding:10px 16px 28px;color:var(--soft);font-size:14px;font-weight:700}
-.toast{position:fixed;left:50%;bottom:24px;translate:-50% 20px;opacity:0;padding:10px 18px;border-radius:99px;background:var(--ink);color:var(--card);font-weight:800;transition:.25s;z-index:5;pointer-events:none}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--pink);animation:pulse 1.4s infinite}
+.soc{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:18px 0 0;padding:0;list-style:none}
+.soc a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--ink);transition:color .15s,background .15s}
+.soc a:hover{background:var(--card);color:var(--pink)}
+.soc svg{width:22px;height:22px}
+.feat{position:relative;display:block;width:100%;margin-top:28px;border-radius:20px;overflow:hidden;text-decoration:none;border:1px solid var(--line);background:var(--card);transition:transform .15s,border-color .15s}
+.feat:hover{transform:translateY(-2px);border-color:var(--lilac)}
+.feat img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:50% 25%}
+.feat .fx{display:flex;align-items:center;gap:12px;padding:14px 16px}
+.feat .fx div{flex:1}
+.feat strong{display:block;font:500 17px/1.25 Unbounded,sans-serif;letter-spacing:-.01em}
+.feat small{display:block;color:var(--soft);font-size:14px;margin-top:2px}
+.tag{position:absolute;top:12px;left:12px;padding:4px 10px;border-radius:99px;background:rgba(16,14,28,.7);backdrop-filter:blur(6px);font-size:13px;font-weight:700;color:var(--ink)}
+.grp{width:100%;margin-top:26px}
+.grp h2{display:flex;align-items:center;gap:10px;margin:0 0 10px;font:500 13px/1 "DM Sans",sans-serif;color:var(--soft)}
+.grp h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.grp ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.link{position:relative;display:grid;grid-template-columns:40px 1fr 24px;align-items:center;gap:12px;min-height:60px;padding:10px 14px 10px 10px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-decoration:none;transition:background .15s,border-color .15s}
+.link:hover{background:var(--cardh);border-color:transparent;background-image:linear-gradient(var(--cardh),var(--cardh)),var(--split);background-origin:border-box;background-clip:padding-box,border-box}
+.ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--bg2);color:var(--ink)}
+.ic svg{width:21px;height:21px}
+.ic img{width:40px;height:40px;border-radius:12px;object-fit:cover}
+.tx strong{display:block;font-weight:700;font-size:16px;line-height:1.25}
+.tx small{display:block;color:var(--soft);font-size:14px;line-height:1.3}
+.arr{color:var(--soft);transition:transform .15s,color .15s}
+.link:hover .arr,.feat:hover .arr{transform:translateX(3px);color:var(--pink)}
+.star{color:var(--pink);margin-right:2px}
+.share:focus-visible,.link:focus-visible,.feat:focus-visible,.soc a:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+footer{text-align:center;padding:36px 16px max(28px,env(safe-area-inset-bottom));color:var(--soft);font-size:14px}
+footer b{background:var(--split);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700}
+.toast{position:fixed;left:50%;bottom:24px;translate:-50% 20px;opacity:0;padding:10px 18px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:700;transition:.25s;pointer-events:none}
 .toast.show{opacity:1;translate:-50% 0}
-@keyframes float{0%{opacity:0;transform:translate(0,0)}30%{opacity:1}100%{opacity:0;transform:translate(14px,-26px)}}
-@keyframes breathe{50%{transform:scaleY(1.04)}}
 @keyframes pulse{50%{opacity:.3}}
-@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.zz text{opacity:1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="sky" aria-hidden="true"><svg id="sky" preserveAspectRatio="xMidYMid slice" viewBox="0 0 400 800"></svg></div>
+<div class="cover"><img id="capa" src="capa.jpg" alt="">
+  <button class="share" id="share" aria-label="Compartilhar esta página"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>
+</div>
 <main>
-  <div class="top"><button class="round" id="share" aria-label="Compartilhar esta página">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
-  </button></div>
-  <div class="ava"><span class="ear l"></span><span class="ear r"></span><img id="avatar" src="avatar.gif" alt="Avatar da Bibizzn"></div>
-  <a class="live" id="live" href="#"><i></i>ao vivo agora na Twitch</a>
+  <div class="ava">
+    <svg class="horn l" viewBox="0 0 22 34" aria-hidden="true"><path d="M4 34C1 22 4 8 16 0c-3 10-2 22 4 34z" fill="#0b0a12"/><path d="M12 8c-2 4-3 8-3 12" stroke="#5b5f8f" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    <svg class="horn r" viewBox="0 0 22 34" aria-hidden="true"><path d="M4 34C1 22 4 8 16 0c-3 10-2 22 4 34z" fill="#0b0a12"/><path d="M12 8c-2 4-3 8-3 12" stroke="#5b5f8f" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    <img src="avatar.gif" alt="Avatar da Bibizzn">
+  </div>
   <h1 id="nome">Bibizzn</h1>
   <p class="bio" id="bio"></p>
-  <ul class="links" id="links"></ul>
+  <a class="live" id="live" href="#" target="_blank" rel="noopener"><i></i>ao vivo agora na Twitch</a>
   <ul class="soc" id="soc"></ul>
-  <div class="nap" aria-hidden="true">
-    <svg viewBox="0 0 320 130">
-      <ellipse cx="160" cy="118" rx="120" ry="9" fill="var(--line)"/>
-      <path d="M40 116c-6-42 40-66 110-62 64 3 112 22 116 52 1 6-2 10-8 10H48c-5 0-8-0-8 0z" fill="var(--cloud)" stroke="var(--line)" stroke-width="3"/>
-      <g class="belly">
-        <path d="M86 104c-2-30 30-48 76-46 42 2 70 18 70 40 0 6-4 9-10 9H94c-5 0-8-1-8-3z" fill="var(--cat)" stroke="var(--catd)" stroke-width="3"/>
-        <path d="M150 60c14 4 26 16 24 30-12 2-30-6-38-18 2-6 8-11 14-12z" fill="var(--catd)"/>
-        <path d="M206 72c10 6 18 16 18 26-10 2-22-4-26-14z" fill="var(--catd)"/>
-      </g>
-      <path d="M232 102c26 0 40-14 34-30" fill="none" stroke="var(--catd)" stroke-width="9" stroke-linecap="round"/>
-      <path d="M70 72l6-22 14 16zM104 64l14-18 4 22z" fill="var(--catd)"/>
-      <circle cx="94" cy="88" r="30" fill="var(--cat)" stroke="var(--catd)" stroke-width="3"/>
-      <path d="M70 66l8-16 12 14z" fill="var(--cat)"/><path d="M104 60l14-12 2 18z" fill="var(--cat)"/>
-      <path d="M76 66l3-10 6 7zM107 59l8-6 1 9z" fill="var(--pink)"/>
-      <path d="M78 88q6 5 12 0M100 86q6 5 12 0" fill="none" stroke="var(--catd)" stroke-width="2.6" stroke-linecap="round"/>
-      <ellipse cx="72" cy="96" rx="6" ry="3.5" fill="var(--pink)" opacity=".5"/><ellipse cx="116" cy="94" rx="6" ry="3.5" fill="var(--pink)" opacity=".5"/>
-      <path d="M92 97l3 3 3-3" fill="none" stroke="var(--catd)" stroke-width="2" stroke-linecap="round"/>
-      <circle cx="96" cy="60" r="8" fill="var(--pink)"/><circle cx="104" cy="58" r="6" fill="var(--pink)"/>
-      <g class="zz"><text x="126" y="50">z</text><text x="138" y="40">z</text><text x="152" y="30">Z</text></g>
-    </svg>
-  </div>
+  <a class="feat" id="feat" target="_blank" rel="noopener"></a>
+  <div id="grupos" style="width:100%"></div>
 </main>
 <footer id="rodape"></footer>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
 /* ==========================================================
-   ✏️  EDITE AQUI  —  é só trocar os textos e links abaixo
+   EDITE AQUI: é só trocar os textos e links abaixo
    ========================================================== */
 const CONFIG = {
   nome: "Bibizzn",
-  bio: "<b>♡</b> Obrigada por estar aqui <b>♡</b>",
-  aoVivo: false,                         // true = mostra o selo "ao vivo agora"
+  bio: "Streamer e criadora de conteúdo ♡ obrigada por estar aqui",
+  aoVivo: false,                          // true = mostra o selo "ao vivo agora"
   linkLive: "https://www.twitch.tv/bibizzn",
 
-  // Botões grandes (a ordem aqui é a ordem na página)
-  // icone: tiktok | twitch | youtube | instagram | loja | discord | presente | x
-  // imagem: (opcional) um arquivo de imagem para usar no lugar do ícone
-  links: [
-    { titulo: "TikTok",    sub: "@bibizzn · 2K seguidores",    url: "https://www.tiktok.com/@bibizzn", icone: "tiktok" },
-    { titulo: "Twitch",    sub: "lives da bibizzn",            url: "https://www.twitch.tv/bibizzn",  icone: "twitch" },
-    { titulo: "YouTube",   sub: "Bibizznn · 1,4K inscritos",   url: "https://www.youtube.com/@Bibizznn", icone: "youtube" },
-    { titulo: "Instagram", sub: "",                            url: "#", icone: "instagram" },
-    { titulo: "Stream Store", sub: "lojinha oficial",          url: "#", icone: "loja" },
-    { titulo: "Servidor do Discord", sub: "entrada gratuita",  url: "#", icone: "discord" },
-    { titulo: "Wishlist no Throne", sub: "me mime ♡",          url: "#", icone: "presente", imagem: "avatar.gif" }
+  // Card grande com imagem, logo abaixo das redes
+  destaque: { titulo: "Lives na Twitch", sub: "Vem assistir e bater papo no chat", url: "https://www.twitch.tv/bibizzn", imagem: "live.jpg", etiqueta: "1 ano de live ✦" },
+
+  // Grupos de botões (ícones: tiktok, twitch, youtube, instagram, loja, discord, presente, x, email)
+  grupos: [
+    { titulo: "Vídeos", links: [
+      { titulo: "YouTube", sub: "Bibizznn · 1,4K inscritos", url: "https://www.youtube.com/@Bibizznn", icone: "youtube" },
+      { titulo: "TikTok",  sub: "@bibizzn · 2K seguidores",  url: "https://www.tiktok.com/@bibizzn", icone: "tiktok" }
+    ]},
+    { titulo: "Comunidade", links: [
+      { titulo: "Servidor do Discord", sub: "Entrada gratuita", url: "#", icone: "discord" },
+      { titulo: "Instagram", sub: "", url: "#", icone: "instagram" }
+    ]},
+    { titulo: "Apoie a Bibi", links: [
+      { titulo: "Stream Store", sub: "Lojinha oficial", url: "#", icone: "loja" },
+      { titulo: "Wishlist no Throne", sub: "Mimos para a live", url: "#", icone: "presente" }
+    ]}
   ],
 
-  // Ícones redondos embaixo dos botões
+  // Ícones pequenos embaixo da bio
   sociais: [
-    { icone: "youtube",   url: "https://www.youtube.com/@Bibizznn" },
-    { icone: "instagram", url: "#" },
-    { icone: "tiktok",    url: "https://www.tiktok.com/@bibizzn" },
     { icone: "twitch",    url: "https://www.twitch.tv/bibizzn" },
+    { icone: "youtube",   url: "https://www.youtube.com/@Bibizznn" },
+    { icone: "tiktok",    url: "https://www.tiktok.com/@bibizzn" },
+    { icone: "instagram", url: "#" },
     { icone: "x",         url: "#" }
   ],
 
-  rodape: "feito com ♡ por Bibizzn"
+  rodape: "bibizzn.com.br"
 };
 /* ============ fim da parte editável ============ */
 
 {
-const S = 'fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"';
+const S = 'fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"';
 const ICONS = {
-  tiktok:   {cor:"#111", svg:`<svg viewBox="0 0 24 24" ${S}><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.8 2.2 4.6 5 5"/></svg>`, nome:"TikTok"},
-  twitch:   {cor:"#9146ff", svg:`<svg viewBox="0 0 24 24" ${S}><path d="M5 3h15v10l-4 4h-4l-3 3v-3H5z"/><path d="M11 8v4M15 8v4"/></svg>`, nome:"Twitch"},
-  youtube:  {cor:"#ff0033", svg:`<svg viewBox="0 0 24 24" ${S}><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg>`, nome:"YouTube"},
-  instagram:{cor:"#e1306c", svg:`<svg viewBox="0 0 24 24" ${S}><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>`, nome:"Instagram"},
-  loja:     {cor:"#ff5c9a", svg:`<svg viewBox="0 0 24 24" ${S}><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>`, nome:"Loja"},
-  discord:  {cor:"#5865f2", svg:`<svg viewBox="0 0 24 24" ${S}><path d="M7 6c3-1.3 7-1.3 10 0 2 3 3 6.5 2.6 10.5C18 18 16.5 18.8 15 19l-1-2c-1.4.4-2.6.4-4 0l-1 2c-1.5-.2-3-1-4.6-2.5C4 12.5 5 9 7 6z"/><circle cx="9.5" cy="12.5" r="1.2" fill="currentColor"/><circle cx="14.5" cy="12.5" r="1.2" fill="currentColor"/></svg>`, nome:"Discord"},
-  presente: {cor:"#a98ee0", svg:`<svg viewBox="0 0 24 24" ${S}><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M3 9h18M12 9v11M12 9c-2-4-6-4-6-1.5S10 9 12 9zM12 9c2-4 6-4 6-1.5S14 9 12 9z"/></svg>`, nome:"Presente"},
-  x:        {cor:"#111", svg:`<svg viewBox="0 0 24 24" ${S}><path d="M4 4l16 16M20 4L4 20"/></svg>`, nome:"X"}
+  tiktok:   `<svg viewBox="0 0 24 24" ${S}><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.8 2.2 4.6 5 5"/></svg>`,
+  twitch:   `<svg viewBox="0 0 24 24" ${S}><path d="M5 3h15v10l-4 4h-4l-3 3v-3H5z"/><path d="M11 8v4M15 8v4"/></svg>`,
+  youtube:  `<svg viewBox="0 0 24 24" ${S}><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg>`,
+  instagram:`<svg viewBox="0 0 24 24" ${S}><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>`,
+  loja:     `<svg viewBox="0 0 24 24" ${S}><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>`,
+  discord:  `<svg viewBox="0 0 24 24" ${S}><path d="M7 6c3-1.3 7-1.3 10 0 2 3 3 6.5 2.6 10.5C18 18 16.5 18.8 15 19l-1-2c-1.4.4-2.6.4-4 0l-1 2c-1.5-.2-3-1-4.6-2.5C4 12.5 5 9 7 6z"/><circle cx="9.5" cy="12.5" r="1.1" fill="currentColor"/><circle cx="14.5" cy="12.5" r="1.1" fill="currentColor"/></svg>`,
+  presente: `<svg viewBox="0 0 24 24" ${S}><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M3 9h18M12 9v11M12 9c-2-4-6-4-6-1.5S10 9 12 9zM12 9c2-4 6-4 6-1.5S14 9 12 9z"/></svg>`,
+  x:        `<svg viewBox="0 0 24 24" ${S}><path d="M4 4l16 16M20 4L4 20"/></svg>`,
+  email:    `<svg viewBox="0 0 24 24" ${S}><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>`
 };
+const NOMES = {tiktok:"TikTok",twitch:"Twitch",youtube:"YouTube",instagram:"Instagram",loja:"Loja",discord:"Discord",presente:"Wishlist",x:"X",email:"E-mail"};
+const ARR = `<svg class="arr" width="20" height="20" viewBox="0 0 24 24" ${S}><path d="M9 6l6 6-6 6"/></svg>`;
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $ = id => document.getElementById(id);
 
-document.title = CONFIG.nome;
 $("nome").textContent = CONFIG.nome;
-$("bio").innerHTML = CONFIG.bio;
-$("rodape").textContent = CONFIG.rodape;
+$("bio").textContent = CONFIG.bio;
+$("rodape").innerHTML = `<b>${esc(CONFIG.rodape)}</b>`;
 if (CONFIG.aoVivo) { $("live").classList.add("on"); $("live").href = CONFIG.linkLive; }
 
-$("links").innerHTML = CONFIG.links.map((l, i) => {
-  const ic = ICONS[l.icone] || ICONS.presente;
-  const thumb = l.imagem ? `<img src="${esc(l.imagem)}" alt="">` : ic.svg;
-  return `<li class="row"><a class="link" href="${esc(l.url)}" target="_blank" rel="noopener">
-    <span class="ic" style="background:${l.imagem ? "transparent" : ic.cor}">${thumb}</span>
-    <span class="tx"><strong>${esc(l.titulo)}</strong>${l.sub ? `<small>${esc(l.sub)}</small>` : ""}</span><span></span></a>
-    <button class="copy" data-i="${i}" aria-label="Copiar link de ${esc(l.titulo)}">
-      <svg width="20" height="20" viewBox="0 0 24 24" ${S}><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
-    </button></li>`;
-}).join("");
+$("soc").innerHTML = CONFIG.sociais.map(s =>
+  `<li><a href="${esc(s.url)}" target="_blank" rel="noopener" aria-label="${NOMES[s.icone] || s.icone}">${ICONS[s.icone] || ICONS.presente}</a></li>`).join("");
 
-$("soc").innerHTML = CONFIG.sociais.map(s => {
-  const ic = ICONS[s.icone] || ICONS.presente;
-  return `<li><a href="${esc(s.url)}" target="_blank" rel="noopener" aria-label="${ic.nome}">${ic.svg}</a></li>`;
-}).join("");
+const d = CONFIG.destaque;
+if (d) {
+  $("feat").href = d.url;
+  $("feat").innerHTML = `<img src="${esc(d.imagem)}" alt="">${d.etiqueta ? `<span class="tag">${esc(d.etiqueta)}</span>` : ""}
+    <span class="fx"><span class="ic">${ICONS.twitch}</span><div><strong>${esc(d.titulo)}</strong>${d.sub ? `<small>${esc(d.sub)}</small>` : ""}</div>${ARR}</span>`;
+} else $("feat").remove();
+
+$("grupos").innerHTML = CONFIG.grupos.map(g => `<section class="grp"><h2><span class="star">✦</span>${esc(g.titulo)}</h2><ul>${
+  g.links.map(l => `<li><a class="link" href="${esc(l.url)}" target="_blank" rel="noopener">
+    <span class="ic">${l.imagem ? `<img src="${esc(l.imagem)}" alt="">` : (ICONS[l.icone] || ICONS.presente)}</span>
+    <span class="tx"><strong>${esc(l.titulo)}</strong>${l.sub ? `<small>${esc(l.sub)}</small>` : ""}</span>${ARR}</a></li>`).join("")
+}</ul></section>`).join("");
 
 let tt;
-const toast = msg => { const t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 1800); };
-const copy = async txt => { try { await navigator.clipboard.writeText(txt); toast("link copiado ♡"); } catch { toast("não deu pra copiar :("); } };
-
-$("links").addEventListener("click", e => {
-  const b = e.target.closest(".copy"); if (!b) return;
-  const l = CONFIG.links[b.dataset.i];
-  if (!l.url || l.url === "#") return toast("esse link ainda não foi configurado");
-  copy(new URL(l.url, location.href).href);
-});
+const toast = m => { const t = $("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 1800); };
 $("share").addEventListener("click", async () => {
-  try { if (navigator.share) { await navigator.share({title: CONFIG.nome, url: location.href}); return; } } catch (err) { if (err.name === "AbortError") return; }
-  copy(location.href);
+  try { if (navigator.share) { await navigator.share({title: CONFIG.nome, url: location.href}); return; } } catch (e) { if (e.name === "AbortError") return; }
+  try { await navigator.clipboard.writeText(location.href); toast("link copiado ♡"); } catch { toast("não deu pra copiar :("); }
 });
-
-// céu: nuvens e estrelinhas desenhadas
-let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-let g = "";
-for (let i = 0; i < 34; i++) {
-  const x = rnd() * 400, y = rnd() * 800, r = 1.5 + rnd() * 2.5;
-  g += i % 4 ? `<circle cx="${x}" cy="${y}" r="${r / 1.6}" fill="var(--star)" opacity=".8"/>`
-    : `<path d="M${x} ${y - r * 2}l${r * .5} ${r * 1.5} ${r * 1.5} ${r * .5}-${r * 1.5} ${r * .5}-${r * .5} ${r * 1.5}-${r * .5}-${r * 1.5}-${r * 1.5}-${r * .5} ${r * 1.5}-${r * .5}z" fill="var(--star)"/>`;
-}
-const cloud = (x, y, s, f) => `<g transform="translate(${x} ${y}) scale(${s})" fill="${f}"><circle cx="0" cy="0" r="30"/><circle cx="34" cy="-14" r="38"/><circle cx="74" cy="0" r="30"/><rect x="0" y="0" width="74" height="30"/></g>`;
-g += cloud(-30, 120, 1.1, "var(--cloud2)") + cloud(300, 260, .9, "var(--cloud2)") + cloud(-20, 520, .8, "var(--cloud2)") + cloud(310, 640, 1.2, "var(--cloud2)");
-g += cloud(330, 90, .6, "var(--cloud)") + cloud(20, 380, .5, "var(--cloud)") + cloud(250, 760, .9, "var(--cloud)") + cloud(-40, 780, 1, "var(--cloud)");
-$("sky").innerHTML = g;
 }
 </script>
 </body>
