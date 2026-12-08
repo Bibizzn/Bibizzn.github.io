@@ -13,7 +13,7 @@
 <link rel="icon" href="avatar.gif">
 <script>
 /* aplica o tema salvo antes de desenhar a página, pra não piscar */
-try { const t = localStorage.getItem("tema"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+try { const t = localStorage.getItem("tema"); if (t) document.documentElement.dataset.tema = t; } catch (e) {}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,6 +32,7 @@ try { const t = localStorage.getItem("tema"); if (t) document.documentElement.da
 --blue:light-dark(#2456d3,#5b8dff);--pink:light-dark(#b8336f,#f4a6cf);--lilac:light-dark(#7a4fb8,#b98be6);
 --ringb:#3d7bff;--ringp:#f4a6cf;--split:linear-gradient(90deg,var(--blue),var(--lilac) 50%,var(--pink))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-tema=light]{color-scheme:light}:root[data-tema=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg)}
 body{color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip;min-height:100svh}
@@ -47,8 +48,7 @@ a{color:inherit}
 .btn:hover{background:rgba(16,14,28,.82)}
 .btn svg{width:20px;height:20px}
 .sun{display:none}
-:root[data-theme=dark] .sun{display:block}:root[data-theme=dark] .moon{display:none}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sun{display:block}:root:not([data-theme=light]) .moon{display:none}}
+:root.escuro .sun{display:block}:root.escuro .moon{display:none}
 main{position:relative;max-width:520px;margin:-74px auto 0;padding:0 max(18px,env(safe-area-inset-left));display:flex;flex-direction:column;align-items:center}
 .ava{position:relative;width:124px;height:124px;padding:4px;border-radius:50%;background:linear-gradient(90deg,var(--ringb) 50%,var(--ringp) 50%)}
 .ava img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:4px solid var(--bg);background:var(--bg)}
@@ -238,11 +238,11 @@ $("grupos").innerHTML = CONFIG.grupos.map(g => {
 
 /* tema claro / escuro */
 const root = document.documentElement;
-const escuro = () => root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-const syncTema = () => { const e = escuro(); $("tema").setAttribute("aria-pressed", String(e)); $("temaTxt").textContent = "Tema escuro"; };
+const escuro = () => { const t = root.dataset.tema || root.dataset.theme; return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; };
+const syncTema = () => { const e = escuro(); root.classList.toggle("escuro", e); $("tema").setAttribute("aria-pressed", String(e)); $("temaTxt").textContent = "Tema escuro"; };
 $("tema").addEventListener("click", () => {
   const novo = escuro() ? "light" : "dark";
-  root.dataset.theme = novo;
+  root.dataset.tema = novo;
   try { localStorage.setItem("tema", novo); } catch (e) {}
   syncTema();
   toast(novo === "dark" ? "Tema escuro ativado" : "Tema claro ativado");
