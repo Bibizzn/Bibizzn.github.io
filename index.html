@@ -2,6 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bibizzn | links</title>
 <meta name="description" content="Links da Bibizzn: streamer e criadora de conteúdo. Lives, vídeos, comunidade e loja.">
@@ -13,143 +15,8 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<script>
-/* aplica o tema salvo antes de desenhar a página, pra não piscar */
-try { const t = localStorage.getItem("tema"); if (t) document.documentElement.dataset.tema = t; } catch (e) {}
-{ const r = document.documentElement, t = r.dataset.tema || r.dataset.theme; r.classList.toggle("escuro", t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches); }
-</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
-<style>
-/* VOICE  sóbrio e organizado, com a personalidade da Bibi nos detalhes
-   IDEA   o cabelo dividido da personagem: azul de um lado, rosa do outro, e os chifres pretos
-   PICTURE capa com a arte dela, avatar com anel metade azul, metade rosa, e chifrinhos
-   COLOUR noite: tinta azul-escura; dia: lavanda bem clara; azul e rosa como acentos nos dois
-   TYPE   Unbounded (nome e títulos) + DM Sans (texto)
-   LAYOUT uma coluna de 520px: capa, avatar, nome, bio, redes, destaque, grupos de links */
-:root{color-scheme:light dark;
---bg:light-dark(#f6f3fb,#100e1c);--bg2:light-dark(#efe9f7,#15122a);
---card:light-dark(#ffffff,#1b1832);--cardh:light-dark(#fbf8ff,#221e3e);
---line:light-dark(#e2d9ef,#2d2850);--ink:light-dark(#1b1531,#f4effb);--soft:light-dark(#5a5175,#b3aacb);
---blue:light-dark(#2456d3,#5b8dff);--pink:light-dark(#b8336f,#f4a6cf);--lilac:light-dark(#7a4fb8,#b98be6);
---ringb:#3d7bff;--ringp:#f4a6cf;--split:linear-gradient(90deg,var(--blue),var(--lilac) 50%,var(--pink))}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-:root[data-tema=light]{color-scheme:light}:root[data-tema=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0;background:var(--bg)}
-body{color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip;min-height:100svh}
-a{color:inherit}
-.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.skip{position:absolute;left:12px;top:-60px;z-index:10;padding:10px 16px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none}
-.skip:focus{top:12px}
-.cover{position:relative;height:clamp(190px,42vw,260px);max-width:760px;margin:0 auto;overflow:hidden}
-.cover img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
-.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 10%,transparent) 0,color-mix(in srgb,var(--bg) 35%,transparent) 55%,var(--bg) 100%)}
-.tools{position:fixed;z-index:5;top:max(14px,env(safe-area-inset-top));right:14px;display:flex;gap:8px}
-.btn{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(16,14,28,.58);backdrop-filter:blur(8px);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
-.btn:hover{background:rgba(16,14,28,.82)}
-.btn svg{width:20px;height:20px}
-.sun{display:none}
-:root.escuro .sun{display:block}:root.escuro .moon{display:none}
-main{position:relative;max-width:520px;margin:-74px auto 0;padding:0 max(18px,env(safe-area-inset-left));display:flex;flex-direction:column;align-items:center}
-.ava{position:relative;width:124px;height:124px;padding:4px;border-radius:50%;background:linear-gradient(90deg,var(--ringb) 50%,var(--ringp) 50%)}
-.ava img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:4px solid var(--bg);background:var(--bg)}
-.horn{position:absolute;top:-16px;width:22px;height:34px}
-.horn.l{left:22px;transform:rotate(-18deg)}.horn.r{right:22px;transform:rotate(18deg) scaleX(-1)}
-h1{font:600 clamp(28px,7vw,36px)/1.05 Unbounded,system-ui,sans-serif;letter-spacing:-.02em;margin:16px 0 8px;text-align:center}
-.bio{margin:0;color:var(--soft);text-align:center;display:grid;gap:2px}
-.bio .tags{color:var(--ink);font-weight:500;text-wrap:balance}
-.bio .t{white-space:nowrap}
-.bio .dot{color:var(--pink)}
-.bio .mail{overflow-wrap:anywhere;user-select:all}
-.bio .heart{color:var(--pink)}
-.live{display:none;margin-top:12px;align-items:center;gap:8px;padding:6px 12px;border-radius:99px;background:color-mix(in srgb,var(--pink) 14%,transparent);color:var(--pink);font-weight:700;font-size:14px;text-decoration:none;border:1px solid color-mix(in srgb,var(--pink) 40%,transparent)}
-.live.on{display:inline-flex}
-.live i{width:8px;height:8px;border-radius:50%;background:var(--pink);animation:pulse 1.4s infinite}
-.soc{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:18px 0 0;padding:0;list-style:none}
-.soc a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--ink);transition:color .15s,background .15s}
-.soc a:hover{background:var(--card);color:var(--pink)}
-.soc svg{width:22px;height:22px}
-.feat{position:relative;display:block;width:100%;margin-top:28px;border-radius:20px;overflow:hidden;text-decoration:none;border:1px solid var(--line);background:var(--card);transition:transform .15s,border-color .15s}
-.feat:hover{transform:translateY(-2px);border-color:var(--lilac)}
-.feat img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:50% 25%}
-.feat .fx{display:flex;align-items:center;gap:12px;padding:14px 16px}
-.feat .fx>span:nth-child(2){flex:1}
-.feat strong{display:block;font:500 17px/1.25 Unbounded,sans-serif;letter-spacing:-.01em}
-.feat small{display:block;color:var(--soft);font-size:14px;margin-top:2px}
-.tag{position:absolute;top:12px;left:12px;padding:4px 10px;border-radius:99px;background:rgba(16,14,28,.72);backdrop-filter:blur(6px);font-size:13px;font-weight:700;color:#fff}
-.grp{width:100%;margin-top:26px}
-.grp h2{display:flex;align-items:center;gap:10px;margin:0 0 10px;font:500 14px/1 "DM Sans",sans-serif;color:var(--soft)}
-.grp h2::after{content:"";flex:1;height:1px;background:var(--line)}
-.grp ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.link{display:grid;grid-template-columns:40px 1fr 24px;align-items:center;gap:12px;min-height:60px;padding:10px 14px 10px 10px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-decoration:none;transition:background .15s,border-color .15s}
-.link:hover{border-color:transparent;background-image:linear-gradient(var(--cardh),var(--cardh)),var(--split);background-origin:border-box;background-clip:padding-box,border-box}
-.ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--bg2);color:var(--ink);flex:none}
-.ic svg{width:21px;height:21px}
-.tx strong{display:block;font-weight:700;font-size:16px;line-height:1.25}
-.tx small{display:block;color:var(--soft);font-size:14px;line-height:1.3}
-.arr{color:var(--soft);transition:transform .15s,color .15s}
-.link:hover .arr,.feat:hover .arr{transform:translateX(3px);color:var(--pink)}
-.star{color:var(--pink)}
-a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-footer{text-align:center;padding:36px 16px max(28px,env(safe-area-inset-bottom));color:var(--soft);font-size:14px}
-footer b{color:var(--ink);font-weight:700}
-.toast{position:fixed;left:50%;bottom:24px;translate:-50% 20px;opacity:0;padding:10px 18px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:700;transition:.25s;pointer-events:none}
-.toast.show{opacity:1;translate:-50% 0}
-/* ---- atmosfera ---- */
-.bd{position:fixed;inset:0;z-index:-3;overflow:hidden;pointer-events:none}
-.bd .art{position:absolute;inset:-12%;background:url(capa.jpg) center 30%/cover;filter:blur(70px) saturate(1.35);opacity:.46;transform:scale(1.1)}
-.bd .veil{position:absolute;inset:0;background:radial-gradient(130% 90% at 50% 0,color-mix(in srgb,var(--bg) 55%,transparent),color-mix(in srgb,var(--bg) 84%,transparent) 55%,var(--bg) 100%)}
-.glow{position:fixed;z-index:-2;width:62vmax;height:62vmax;border-radius:50%;pointer-events:none;opacity:.38}
-.glow.b{left:-34vmax;top:8vh;background:radial-gradient(closest-side,var(--ringb),transparent);animation:drift 18s ease-in-out infinite alternate}
-.glow.p{right:-34vmax;top:38vh;background:radial-gradient(closest-side,var(--ringp),transparent);animation:drift 22s ease-in-out infinite alternate-reverse}
-.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.15;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.cover{max-width:980px;-webkit-mask-image:linear-gradient(180deg,#000 40%,transparent 98%),linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,#000 40%,transparent 98%),linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask-composite:intersect}
-.cover::after{display:none}
-@media(max-width:760px){.cover{-webkit-mask-image:linear-gradient(180deg,#000 45%,transparent 98%);mask-image:linear-gradient(180deg,#000 45%,transparent 98%)}}
-html,body{background:var(--bg)}body{background:transparent}
-.ava{box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 8%,transparent),-14px 6px 40px -6px color-mix(in srgb,var(--ringb) 70%,transparent),14px 6px 40px -6px color-mix(in srgb,var(--ringp) 70%,transparent)}
-.feat,.link{background:color-mix(in srgb,var(--card) 70%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);border-color:color-mix(in srgb,var(--line) 80%,transparent);box-shadow:0 1px 0 color-mix(in srgb,#fff 6%,transparent) inset,0 10px 30px -18px rgba(10,6,30,.55)}
-.link{position:relative;overflow:hidden;isolation:isolate}
-.link::before,.feat::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .25s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--pink) 18%,transparent),transparent 65%)}
-.feat::before{z-index:1;pointer-events:none}
-.link:hover::before,.feat:hover::before{opacity:1}
-.link:hover{background-image:none;background:color-mix(in srgb,var(--cardh) 78%,transparent);border-color:color-mix(in srgb,var(--pink) 45%,var(--line))}
-.feat .shine{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);transform:translateX(-120%)}
-.feat:hover .shine{transition:transform .9s ease;transform:translateX(120%)}
-.feat .media{position:relative;overflow:hidden}
-.feat .media img{transition:transform .6s ease}
-.feat:hover .media img{transform:scale(1.04)}
-.side{display:none}
-@media(min-width:1000px){.side{display:block;position:fixed;top:50%;z-index:0;writing-mode:vertical-rl;font:500 13px/1 Unbounded,sans-serif;letter-spacing:.32em;color:color-mix(in srgb,var(--ink) 38%,transparent);pointer-events:none;white-space:nowrap}
-.side.l{left:clamp(24px,4vw,64px);transform:translateY(-50%) rotate(180deg)}.side.r{right:clamp(24px,4vw,64px);transform:translateY(-50%)}
-.side i{font-style:normal;color:var(--pink);margin:14px 0}}
-.tw{position:fixed;z-index:-1;pointer-events:none;color:light-dark(#fff,#ffe3f1);font-size:var(--s);opacity:.0;animation:tw 5s ease-in-out infinite;animation-delay:var(--d);text-shadow:0 0 12px var(--ringp)}
-@media(max-width:760px){.tw:nth-child(n+5){display:none}}
-@media(prefers-reduced-motion:no-preference){
-.rise{animation:rise .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 60ms + 80ms)}}
-/* ---- tema claro mais vivo ---- */
-:root:not(.escuro){--bg:#f8f2fc;--card:#ffffff;--line:#ead9f3}
-:root:not(.escuro) .bd .art{opacity:.75;filter:blur(60px) saturate(1.7)}
-:root:not(.escuro) .bd .veil{background:radial-gradient(130% 90% at 50% 0,rgba(248,242,252,.05),rgba(248,242,252,.45) 55%,rgba(248,242,252,.8) 100%)}
-:root:not(.escuro) .glow{opacity:.6}
-:root:not(.escuro) .glow.b{background:radial-gradient(closest-side,#4f86ff,transparent)}
-:root:not(.escuro) .glow.p{background:radial-gradient(closest-side,#ff7fc0,transparent)}
-:root:not(.escuro) .grain{opacity:.07;mix-blend-mode:multiply}
-:root:not(.escuro) .feat,:root:not(.escuro) .link{background:rgba(255,255,255,.72);border-color:rgba(214,170,220,.55);box-shadow:0 1px 0 #fff inset,0 14px 34px -20px rgba(122,60,160,.45)}
-:root:not(.escuro) .link:hover{background:rgba(255,255,255,.9);border-color:color-mix(in srgb,var(--pink) 55%,transparent)}
-:root:not(.escuro) .ic{background:linear-gradient(135deg,#e6eeff,#ffe6f3)}
-:root:not(.escuro) .side{color:#8a5fae}
-:root:not(.escuro) .tw{color:#fff;text-shadow:0 0 10px #ff8cc6,0 0 2px #ff8cc6}
-:root:not(.escuro) .ava{box-shadow:0 0 0 1px rgba(0,0,0,.05),-16px 8px 44px -4px rgba(61,123,255,.75),16px 8px 44px -4px rgba(255,127,192,.8)}
-@keyframes rise{from{opacity:0;transform:translateY(14px)}}
-@keyframes drift{to{transform:translate(6vmax,-5vmax) scale(1.08)}}
-@keyframes tw{0%,100%{opacity:0;transform:scale(.6)}50%{opacity:.9;transform:scale(1)}}
-@keyframes pulse{50%{opacity:.3}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.tw{opacity:.5}}
-@media(forced-colors:active){.link,.feat{border:1px solid CanvasText}}
-</style>
+<script src="tema.js"></script>
+<link rel="stylesheet" href="estilo.css">
 </head>
 <body>
 <div class="bd" aria-hidden="true"><div class="art"></div><div class="veil"></div></div>
@@ -181,10 +48,10 @@ html,body{background:var(--bg)}body{background:transparent}
   </div>
   <h1 id="nome">Bibizzn</h1>
   <div class="bio" id="bio"></div>
-  <a class="live" id="live" href="#" target="_blank" rel="noopener"><i aria-hidden="true"></i>Ao vivo agora na Twitch<span class="sr"> (abre em nova aba)</span></a>
-  <nav aria-label="Redes sociais"><ul class="soc rise" id="soc" style="--i:1"></ul></nav>
-  <nav id="links" aria-label="Links" style="width:100%" tabindex="-1">
-    <a class="feat rise" style="--i:2" id="feat" target="_blank" rel="noopener"></a>
+  <a class="live" id="live" href="#" target="_blank" rel="noopener noreferrer"><i aria-hidden="true"></i>Ao vivo agora na Twitch<span class="sr"> (abre em nova aba)</span></a>
+  <nav aria-label="Redes sociais"><ul class="soc rise" id="soc"></ul></nav>
+  <nav id="links" aria-label="Links" tabindex="-1">
+    <a class="feat rise" id="feat" target="_blank" rel="noopener noreferrer"></a>
     <span class="sr" id="featDesc" aria-hidden="true"></span>
     <div id="grupos"></div>
   </nav>
@@ -192,142 +59,7 @@ html,body{background:var(--bg)}body{background:transparent}
 <footer id="rodape"></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script>
-/* ==========================================================
-   EDITE AQUI: é só trocar os textos e links abaixo
-   Link com url "#" fica escondido até você colocar o endereço.
-   ========================================================== */
-const CONFIG = {
-  nome: "Bibizzn",
-  tags: ["Streamer", "Criadora de conteúdo", "Short & Long form"],
-  email: "bibizzn.jubiz@gmail.com",
-  frase: "obrigada por estar aqui",
-  aoVivo: false,                          // true = mostra o selo "ao vivo agora"
-  linkLive: "https://www.twitch.tv/bibizzn",
-
-  // Card grande com imagem
-  destaque: { titulo: "Lives na Twitch", sub: "Vem assistir e bater papo no chat", url: "https://www.twitch.tv/bibizzn", icone: "twitch",
-              imagem: "live.jpg", descricaoImagem: "Arte da Bibizzn de vestido branco, sentada numa varanda com girassóis, segurando um sino de vento",
-              etiqueta: "1 ano de live" },
-
-  // Grupos de botões (ícones: tiktok, twitch, youtube, instagram, loja, discord, presente, x, email)
-  grupos: [
-    { titulo: "Vídeos", links: [
-      { titulo: "YouTube", sub: "Bibizznn · 1,4K inscritos", url: "https://www.youtube.com/@Bibizznn", icone: "youtube" },
-      { titulo: "TikTok",  sub: "@bibizzn · 2K seguidores",  url: "https://www.tiktok.com/@bibizzn", icone: "tiktok" }
-    ]},
-    { titulo: "Comunidade", links: [
-      { titulo: "Servidor do Discord", sub: "Entrada gratuita", url: "https://discord.gg/bibizzn", icone: "discord" },
-      { titulo: "Instagram", sub: "@bibiz.zn", url: "https://www.instagram.com/bibiz.zn", icone: "instagram" }
-    ]},
-    { titulo: "Apoie a Bibi", links: [
-      { titulo: "Stream Store", sub: "Lojinha oficial", url: "https://streamelements.com/bibizzn/store", icone: "loja" },
-      { titulo: "Wishlist no Throne", sub: "Mimos para a live", url: "https://throne.com/bibizzn", icone: "presente" }
-    ]}
-  ],
-
-  // Ícones pequenos embaixo da bio
-  sociais: [
-    { icone: "twitch",    url: "https://www.twitch.tv/bibizzn" },
-    { icone: "youtube",   url: "https://www.youtube.com/@Bibizznn" },
-    { icone: "tiktok",    url: "https://www.tiktok.com/@bibizzn" },
-    { icone: "instagram", url: "https://www.instagram.com/bibiz.zn" },
-    { icone: "discord",   url: "https://discord.gg/bibizzn" },
-    { icone: "x",         url: "https://x.com/bibizznn" }
-  ],
-
-  rodape: "bibizzn.com.br"
-};
-/* ============ fim da parte editável ============ */
-
-{
-const S = 'fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"';
-const ICONS = {
-  tiktok:   `<svg viewBox="0 0 24 24" ${S}><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.8 2.2 4.6 5 5"/></svg>`,
-  twitch:   `<svg viewBox="0 0 24 24" ${S}><path d="M5 3h15v10l-4 4h-4l-3 3v-3H5z"/><path d="M11 8v4M15 8v4"/></svg>`,
-  youtube:  `<svg viewBox="0 0 24 24" ${S}><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg>`,
-  instagram:`<svg viewBox="0 0 24 24" ${S}><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>`,
-  loja:     `<svg viewBox="0 0 24 24" ${S}><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>`,
-  discord:  `<svg viewBox="0 0 24 24" ${S}><path d="M7 6c3-1.3 7-1.3 10 0 2 3 3 6.5 2.6 10.5C18 18 16.5 18.8 15 19l-1-2c-1.4.4-2.6.4-4 0l-1 2c-1.5-.2-3-1-4.6-2.5C4 12.5 5 9 7 6z"/><circle cx="9.5" cy="12.5" r="1.1" fill="currentColor"/><circle cx="14.5" cy="12.5" r="1.1" fill="currentColor"/></svg>`,
-  presente: `<svg viewBox="0 0 24 24" ${S}><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M3 9h18M12 9v11M12 9c-2-4-6-4-6-1.5S10 9 12 9zM12 9c2-4 6-4 6-1.5S14 9 12 9z"/></svg>`,
-  x:        `<svg viewBox="0 0 24 24" ${S}><path d="M4 4l16 16M20 4L4 20"/></svg>`,
-  email:    `<svg viewBox="0 0 24 24" ${S}><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>`
-};
-const NOMES = {tiktok:"TikTok",twitch:"Twitch",youtube:"YouTube",instagram:"Instagram",loja:"Loja",discord:"Discord",presente:"Wishlist",x:"X (Twitter)",email:"E-mail"};
-const ARR = `<svg class="arr" width="20" height="20" viewBox="0 0 24 24" ${S}><path d="M9 6l6 6-6 6"/></svg>`;
-const NOVA = `<span class="sr"> (abre em nova aba)</span>`;
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const ok = u => u && u !== "#";
-const $ = id => document.getElementById(id);
-
-/* bio */
-$("nome").textContent = CONFIG.nome;
-$("bio").innerHTML =
-  `<p class="tags" style="margin:0">${CONFIG.tags.map((t, i, a) => `<span class="t">${esc(t)}${i < a.length - 1 ? '&nbsp;<span class="dot" aria-hidden="true">°</span><span class="sr">,</span>' : ""}</span>`).join(" ")}</p>` +
-  (CONFIG.email ? `<p style="margin:0"><span aria-hidden="true">✉️: </span><span class="sr">E-mail: </span><span class="mail">${esc(CONFIG.email)}</span></p>` : "") +
-  `<p style="margin:0"><span class="heart" aria-hidden="true">♡ </span>${esc(CONFIG.frase)}<span class="heart" aria-hidden="true"> ♡</span></p>`;
-$("rodape").innerHTML = `<b>${esc(CONFIG.rodape)}</b>`;
-if (CONFIG.aoVivo) { $("live").classList.add("on"); $("live").href = CONFIG.linkLive; }
-
-/* redes */
-$("soc").innerHTML = CONFIG.sociais.filter(s => ok(s.url)).map(s =>
-  `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${ICONS[s.icone] || ICONS.presente}<span class="sr">${NOMES[s.icone] || esc(s.icone)}${NOVA}</span></a></li>`).join("");
-
-/* destaque */
-const d = CONFIG.destaque;
-if (d && ok(d.url)) {
-  $("feat").href = d.url;
-  $("feat").setAttribute("aria-label", `${d.titulo}${d.sub ? ", " + d.sub : ""} (abre em nova aba)`);
-  if (d.descricaoImagem) { $("featDesc").textContent = "Imagem: " + d.descricaoImagem + (d.etiqueta ? ". " + d.etiqueta : ""); $("feat").setAttribute("aria-describedby", "featDesc"); }
-  $("feat").innerHTML = `<span class="media"><img src="${esc(d.imagem)}" alt=""><span class="shine"></span></span>${d.etiqueta ? `<span class="tag"><span aria-hidden="true">✦ </span>${esc(d.etiqueta)}</span>` : ""}
-    <span class="fx"><span class="ic">${ICONS[d.icone] || ICONS.twitch}</span><span><strong>${esc(d.titulo)}</strong>${d.sub ? `<small>${esc(d.sub)}</small>` : ""}${NOVA}</span>${ARR}</span>`;
-} else $("feat").remove();
-
-/* grupos */
-let ri = 3;
-$("grupos").innerHTML = CONFIG.grupos.map(g => {
-  const ls = g.links.filter(l => ok(l.url));
-  if (!ls.length) return "";
-  return `<section class="grp" aria-labelledby="g-${esc(g.titulo).replace(/\W+/g, "")}"><h2 id="g-${esc(g.titulo).replace(/\W+/g, "")}"><span class="star" aria-hidden="true">✦</span>${esc(g.titulo)}</h2><ul>${
-    ls.map(l => `<li class="rise" style="--i:${++ri}"><a class="link" href="${esc(l.url)}" target="_blank" rel="noopener">
-      <span class="ic">${ICONS[l.icone] || ICONS.presente}</span>
-      <span class="tx"><strong>${esc(l.titulo)}</strong>${l.sub ? `<small><span class="sr">, </span>${esc(l.sub)}</small>` : ""}${NOVA}</span>${ARR}</a></li>`).join("")
-  }</ul></section>`;
-}).join("");
-
-/* tema claro / escuro */
-const root = document.documentElement;
-const escuro = () => { const t = root.dataset.tema || root.dataset.theme; return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; };
-const syncTema = () => { const e = escuro(); root.classList.toggle("escuro", e); $("tema").setAttribute("aria-pressed", String(e)); $("temaTxt").textContent = "Tema escuro"; };
-$("tema").addEventListener("click", () => {
-  const novo = escuro() ? "light" : "dark";
-  root.dataset.tema = novo;
-  try { localStorage.setItem("tema", novo); } catch (e) {}
-  syncTema();
-  toast(novo === "dark" ? "Tema escuro ativado" : "Tema claro ativado");
-});
-matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", syncTema);
-syncTema();
-
-/* brilho que segue o cursor */
-document.addEventListener("pointermove", e => {
-  const el = e.target.closest?.(".link,.feat"); if (!el) return;
-  const r = el.getBoundingClientRect();
-  el.style.setProperty("--mx", (e.clientX - r.left) + "px"); el.style.setProperty("--my", (e.clientY - r.top) + "px");
-}, {passive: true});
-
-/* estrelinhas nas laterais */
-const pos = [[6,18,14],[12,62,10],[4,84,12],[94,24,12],[88,70,16],[96,48,10],[18,36,8],[82,12,9]];
-$("stars").innerHTML = pos.map(([x, y, sz], i) => `<span class="tw" style="left:${x}vw;top:${y}vh;--s:${sz}px;--d:${(i * 0.7).toFixed(1)}s">✦</span>`).join("");
-
-/* compartilhar */
-let tt;
-function toast(m) { const t = $("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 1800); }
-$("share").addEventListener("click", async () => {
-  try { if (navigator.share) { await navigator.share({title: CONFIG.nome, url: location.href}); return; } } catch (e) { if (e.name === "AbortError") return; }
-  try { await navigator.clipboard.writeText(location.href); toast("Link copiado"); } catch { toast("Não deu pra copiar o link"); }
-});
-}
-</script>
+<script src="config.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
